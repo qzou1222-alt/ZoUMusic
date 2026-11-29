@@ -97,7 +97,7 @@
         <br>
         <p class="border-text-red"><b>About Me</b><br><br>I'm Victor Zou, I want to do a bit of everything! <br>When it comes to music, I just create whatever comes to mind—or whatever I happen to dream up! <br>I mostly use LMMS for my compositions. <br>And sometimes… well, get ready for some comedy!</p>
         <div class="border-text-red">
-            <p><b>News</b><br><br>Album《<a href="https://music.163.com/#/album?id=403438033" target="_blank">崩坏的世界</a>》new song《<a href="https://music.163.com/#/song?id=3447067395" target="_blank">灾难</a>》is coming!</p>
+            <p><b>News</b><br><br>Album《<a href="https://music.163.com/#/album?id=403438033" target="_blank" id="news-link01">崩坏的世界</a>》new song《<a href="https://music.163.com/#/song?id=3447067395" target="_blank" id="news-link02">灾难</a>》is coming!</p>
             <a href="newnotices.html">View all notifications→</a>
         </div>
         <br>
@@ -145,8 +145,16 @@
             const body = document.getElementById("body")
             const artistlink = document.getElementById("artistlink")
             const links = document.getElementsByTagName("a")
-            const texts = document.querySelectorAll("p, h1, h2, li, b")
+            const texts = document.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, b")
             const tutorials = document.getElementById("tutorials").querySelectorAll("video")
+            const netEasyCloudLink = localStorage.getItem("neteasycloud-link")
+            const newsLink01 =document.getElementById("news-link01")
+            const newsLink02 =document.getElementById("news-link02")
+            if (netEasyCloudLink === "tosoftware"){
+                artistlink.href = "orpheus://artist/128604818"
+                newsLink01.href = "orpheus://album/403438033"
+                newsLink02.href = "orpheus://song/3447067395"
+            }
             if (typeof videoPreload === "string" && (videoPreload === "metadata" || videoPreload === "none" ||videoPreload === "auto")){
                 for (const tutorial of tutorials){
                     tutorial.preload=videoPreload
@@ -169,5 +177,6 @@
             }
         </script>
         <script src="traffic/traffic.js"></script>
+        <script src="/ZoUMusic/fontsize/changeFontSize.js"></script>
     </body>
 </html>

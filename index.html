@@ -97,7 +97,7 @@
         <br>
         <p class="border-text-red"><b>音乐人简介</b><br><br>我乃小邹邹，啥都想做。<br>音乐嘛，想到什么就做什么，梦到什么玩什么~<br>大部分情况下用 LMMS 做曲。<br>有时候嘛……搞笑我来啦！</p>
         <div class="border-text-red">
-            <p><b>最新通知</b><br><br>专辑《<a href="https://music.163.com/#/album?id=403438033" target="_blank">崩坏的世界</a>》新歌曲《<a href="https://music.163.com/#/song?id=3447067395" target="_blank">灾难</a>》上线</p>
+            <p><b>最新通知</b><br><br>专辑《<a href="https://music.163.com/#/album?id=403438033" target="_blank" id="news-link01">崩坏的世界</a>》新歌曲《<a href="https://music.163.com/#/song?id=3447067395" target="_blank" id="news-link02">灾难</a>》上线</p>
             <!--<a href="newnotices.html" target="_blank">查看所有通知→</a>-->
         </div>
         <br>
@@ -147,8 +147,16 @@
             const body = document.getElementById("body")
             const artistlink = document.getElementById("artistlink")
             const links = document.getElementsByTagName("a")
-            const texts = document.querySelectorAll("p, h1, h2, li, b")
+            const texts = document.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, b")
             const tutorials = document.getElementById("tutorials").querySelectorAll("video")
+            const netEasyCloudLink = localStorage.getItem("neteasycloud-link")
+            const newsLink01 =document.getElementById("news-link01")
+            const newsLink02 =document.getElementById("news-link02")
+            if (netEasyCloudLink === "tosoftware"){
+                artistlink.href = "orpheus://artist/128604818"
+                newsLink01.href = "orpheus://album/403438033"
+                newsLink02.href = "orpheus://song/3447067395"
+            }
             if (typeof videoPreload === "string" && (videoPreload === "metadata" || videoPreload === "none" ||videoPreload === "auto")){
                 for (const tutorial of tutorials){
                     tutorial.preload=videoPreload
@@ -171,5 +179,6 @@
             }
         </script>
         <script src="traffic/traffic.js"></script>
+        <script src="/ZoUMusic/fontsize/changeFontSize.js"></script>
     </body>
 </html>

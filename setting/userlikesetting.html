@@ -53,12 +53,29 @@
             <input type="radio" id="video-preload-none" name="video-preload" value="none">
             <label for="video-preload-none">禁用预加载</label>
             <p class="graytext">在网页加载时不加载任何视频数据。这会让视频加载时间变久。</p>
+            <h2>通用设置</h2>
+            <h3>隐私</h3>
+            <label for="traffic-statistics">允许网站统计流量数据</label>
+            <input type="checkbox" id="traffic-statistics" checked name="trafstat">
+            <br><br>
+            <label for="clear-settings">清除本地数据</label>
+            <button id="clear-settings" type="button">点击清除</button>
+            <h3>显示</h3>
+            <label for="font-size-times">字体大小放大倍数</label>
+            <input type="number" id="font-size-times" max="3" min="0.5" step="0.1" value="1" name="font_size_times">
+            <h3>外部链接</h3>
+            <h4>进入网易云音乐时跳转方式</h4>
+            <input type="radio" id="neteasycloud-link-toweb" name="neteasycloud-link" value="toweb" checked>
+            <label for="neteasycloud-link-toweb">网页版</label>
+            <input type="radio" id="neteasycloud-link-tosoftware" name="neteasycloud-link" value="tosoftware">
+            <label for="neteasycloud-link-tosoftware">软件版</label>
             <br><br><br>
             <button type="submit">完成</button>
         </form>
         <script>
-            const texts = document.querySelectorAll("p, h1, h2, li, b, label")
+            const texts = document.querySelectorAll("p, h1, h2, li, b, label, h3, h4, h5, h6")
             const preview_bgmode = document.getElementById("prv-bgmode")
+            const fontSizeTimes = document.getElementById("font-size-times")
             class Bgmode{
                 static bright = document.getElementById("bgmode-bright")
                 static dark = document.getElementById("bgmode-dark")
@@ -78,6 +95,21 @@
                 static metadata = document.getElementById("video-preload-metadata")
                 static none = document.getElementById("video-preload-none")
             }
+            class NetEasyCloudLink{
+                static toWeb = document.getElementById("neteasycloud-link-toweb")
+                static toSoftware = document.getElementById("neteasycloud-link-tosoftware")
+            }
+            const clearSettings = document.getElementById("clear-settings")
+            const trafficStatistics = document.getElementById("traffic-statistics")
+            if (localStorage.getItem("font-size-times") != null){
+                fontSizeTimes.value = localStorage.getItem("font-size-times")
+            }
+            if (localStorage.getItem("trafstat")=="true" || !localStorage.getItem("trafstat")){
+                trafficStatistics.checked = true
+            }
+            else{
+                trafficStatistics.checked = false
+            }
             if (localStorage.getItem("bgmode")=="dark") {
                 Bgmode.dark.checked=true
                 Bgmode.bright.checked=false
@@ -87,15 +119,23 @@
                 }
                 
             }
-            if (localStorage.getItem("video-preview")=="metadata") {
+            if (localStorage.getItem("video-preload")=="metadata") {
                 VideoPreview.auto.checked=false
                 VideoPreview.metadata.checked=true
                 VideoPreview.none.checked=false
             }
-            if (localStorage.getItem("video-preview")=="none") {
+            if (localStorage.getItem("video-preload")=="none") {
                 VideoPreview.auto.checked=false
                 VideoPreview.metadata.checked=false
                 VideoPreview.none.checked=true
+            }
+            if (localStorage.getItem("neteasycloud-link")=="toweb") {
+                NetEasyCloudLink.toWeb.checked=true
+                NetEasyCloudLink.toSoftware.checked=false
+            }
+            if (localStorage.getItem("neteasycloud-link")=="tosoftware") {
+                NetEasyCloudLink.toWeb.checked=false
+                NetEasyCloudLink.toSoftware.checked=true
             }
             Bgmode.previewCheck()
             Bgmode.bright.addEventListener("change", function(ev){
@@ -105,7 +145,12 @@
             Bgmode.dark.addEventListener("change", function(ev){
                 Bgmode.previewCheck()
             })
+            clearSettings.addEventListener("click", function(ev){
+                localStorage.clear()
+                window.location.href = "index.html"
+            })
         </script>
         <script src="/ZoUMusic/traffic/traffic.js"></script>
+        <script src="/ZoUMusic/fontsize/changeFontSize.js"></script>
     </body>
 </html>

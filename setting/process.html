@@ -51,8 +51,29 @@
             const texts = document.querySelectorAll("p, h3, h2")
             const bgmode = new URLSearchParams(window.location.search).get("bgmode");
             const videoPreload = new URLSearchParams(window.location.search).get("video-preload");
+            let trafficStatistics = new URLSearchParams(window.location.search).get("trafstat");
+            const fontSizeTimes = Number(new URLSearchParams(window.location.search).get("font_size_times"))
+            const netEasyCloudLink = new URLSearchParams(window.location.search).get("neteasycloud-link")
             let ok = true;
             const items = new Map()
+            if (!Number.isFinite(fontSizeTimes) ||
+                fontSizeTimes < 0.5 ||
+                fontSizeTimes > 3) {
+                ok = false
+            }
+            items.set("font-size-times", fontSizeTimes)
+            if (trafficStatistics == null || trafficStatistics === "false"){
+                trafficStatistics = false
+            }
+            else {
+                trafficStatistics = true
+            }
+            if (trafficStatistics){
+                items.set("trafstat", "true")
+            }
+            else {
+                items.set("trafstat", "false")
+            }
             if (bgmode==="bright") {
                 items.set("bgmode", "bright");
             }
@@ -62,6 +83,15 @@
                     text.classList.add("brighttext")
                 }
                 body.className = "dark-background"
+            }
+            else {
+                ok = false
+            }
+            if (netEasyCloudLink==="toweb") {
+                items.set("neteasycloud-link", "toweb");
+            }
+            else if (netEasyCloudLink==="tosoftware") {
+                items.set("neteasycloud-link", "tosoftware")
             }
             else {
                 ok = false
@@ -82,8 +112,14 @@
                 
             }
             if (ok) {
-                localStorage.setItem("video-preload", items.get("video-preload"))
-                localStorage.setItem("bgmode", items.get("bgmode"))
+                try{
+                    for (const name of items.keys()){
+                        localStorage.setItem(name, items.get(name))
+                    }
+                }
+                catch {
+                    alert("❌️哎呀！储存失败了")
+                }
                 setTimeout(function(){
                     window.location.href="/ZoUMusic/index.html"
                 }, 1000)
