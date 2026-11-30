@@ -1,5 +1,8 @@
 if (typeof fontSizeTimes === "undefined") {
-    var fontSizeTimes = Number(localStorage.getItem("font-size-times"))
+    const savedFontSizeTimes = localStorage.getItem("font-size-times")
+    var fontSizeTimes = savedFontSizeTimes === null
+        ? 1
+        : Number(savedFontSizeTimes)
 }
 const textElements = document.querySelectorAll("a, p, h1, h2, h3, h4, h5, h6, li")
 for (const text of textElements) {
