@@ -25,6 +25,12 @@
             .info p {
                 margin: 0;
             }
+            body.new-year-theme {
+                background-image: url("../images/new-year-bg.png");
+                background-size: cover;
+                background-position: center;
+                background-repeat: repeat;
+            }
         </style>
     </head>
     <body>
@@ -35,6 +41,8 @@
             <label for="bgmode-bright">亮色模式</label>
             <input type="radio" id="bgmode-dark" name="bgmode" value="dark">
             <label for="bgmode-dark">深色模式</label>
+            <input type="radio" id="bgmode-newyear" name="bgmode" value="newyear">
+            <label for="bgmode-newyear">喜迎新年</label>
             <br><br>
             <h3>预览</h3>
             <img id="prv-bgmode">
@@ -58,8 +66,12 @@
             <label for="traffic-statistics">允许网站统计流量数据</label>
             <input type="checkbox" id="traffic-statistics" checked name="trafstat">
             <br><br>
-            <label for="clear-settings">清除本地数据</label>
+            <label for="clear-settings">清除个性化设置数据</label>
             <button id="clear-settings" type="button">点击清除</button>
+            <br><br>
+            <label for="clear-all">清除本地数据</label>
+            <button id="clear-all" type="button">点击清除</button>
+            <p class="graytext">这会清理所有本地数据！请慎重考虑</p>
             <h3>显示</h3>
             <label for="font-size-times">字体大小放大倍数</label>
             <input type="number" id="font-size-times" max="3" min="0.5" step="0.1" value="1" name="font_size_times">
@@ -79,12 +91,16 @@
             class Bgmode{
                 static bright = document.getElementById("bgmode-bright")
                 static dark = document.getElementById("bgmode-dark")
+                static newyear = document.getElementById("bgmode-newyear")
                 static previewCheck(){
                     if (Bgmode.bright.checked){
                         preview_bgmode.src="/ZoUMusic/images/BGModePreviewBright.png"
                     }
                     else if (Bgmode.dark.checked){
                         preview_bgmode.src="/ZoUMusic/images/BGModePreviewDark.png"
+                    }
+                    else if (Bgmode.newyear.checked){
+                        preview_bgmode.src="/ZoUMusic/images/new-year-bg-preview.png"
                     }
 
                 }
@@ -100,6 +116,7 @@
                 static toSoftware = document.getElementById("neteasycloud-link-tosoftware")
             }
             const clearSettings = document.getElementById("clear-settings")
+            const clearAll = document.getElementById("clear-all")
             const trafficStatistics = document.getElementById("traffic-statistics")
             if (localStorage.getItem("font-size-times") != null){
                 fontSizeTimes.value = localStorage.getItem("font-size-times")
@@ -113,7 +130,18 @@
             if (localStorage.getItem("bgmode")=="dark") {
                 Bgmode.dark.checked=true
                 Bgmode.bright.checked=false
+                Bgmode.newyear.checked=false
                 document.body.className="dark-background"
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
+                
+            }
+            else if (localStorage.getItem("bgmode")=="newyear") {
+                Bgmode.dark.checked=false
+                Bgmode.bright.checked=false
+                Bgmode.newyear.checked=true
+                document.body.className="new-year-theme"
                 for (const text of texts){
                     text.classList.add("brighttext")
                 }
@@ -146,8 +174,21 @@
                 Bgmode.previewCheck()
             })
             clearSettings.addEventListener("click", function(ev){
-                localStorage.clear()
+                localStorage.removeItem("bgmode")
+                localStorage.removeItem("video-preload")
+                localStorage.removeItem("neteasycloud-link")
+                localStorage.removeItem("trafstat")
+                localStorage.removeItem("font-size-times")
                 window.location.href = "index.html"
+            })
+            clearAll.addEventListener("click", function(ev){
+                if (confirm("确定要清除全部本地数据吗？\n清除后无法撤回")){
+                    localStorage.clear()
+                    window.location.href = "index.html"
+                }
+            })
+            Bgmode.newyear.addEventListener("change", function(ev){
+                Bgmode.previewCheck()
             })
         </script>
         <script src="/ZoUMusic/traffic/traffic.js"></script>

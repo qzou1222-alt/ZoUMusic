@@ -76,6 +76,22 @@
             top: 8px;
             right: 8px;
         }
+        .disabled {
+            pointer-events: none;
+            cursor: not-allowed;
+            color: gray;
+        }
+        .border-text-darkaqua {
+            border: 2px solid rgba(50, 199, 149, 0.726);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        body.new-year-theme {
+            background-image: url("./images/new-year-bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: repeat;
+        }
         </style>
     </head>
     <body id="body">
@@ -99,6 +115,12 @@
         <div class="border-text-red">
             <p><b>News</b><br><br>Album《<a href="https://music.163.com/#/album?id=403438033" target="_blank" id="news-link01">崩坏的世界</a>》new song《<a href="https://music.163.com/#/song?id=3447067395" target="_blank" id="news-link02">灾难</a>》is coming!</p>
             <a href="newnotices.html">View all notifications→</a>
+        </div>
+        <br>
+        <div class="border-text-darkaqua" id="community-polls-entry">
+            <p><b>Community Polls</b><br><br>Participate in community polls and see what everyone chooses!</p>
+            <a title="Under construction. Maybe you can check back in the next version?" class="disabled">Join Now👀</a>
+            <p>⚠️Under construction. Maybe you can check back in the next version?</p>
         </div>
         <br>
         <div class="border-text-red">
@@ -167,6 +189,16 @@
             }
             if (bgmode=="dark"){
                 body.className = "dark-background"
+                for (const link of links){
+                    link.classList.add("brightlink")
+                }
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
+                artistlink.className = "darkslateblue-button"
+            }
+            else if (bgmode === "newyear"){
+                body.className = "new-year-theme"
                 for (const link of links){
                     link.classList.add("brightlink")
                 }

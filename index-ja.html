@@ -76,6 +76,22 @@
             top: 8px;
             right: 8px;
         }
+        .disabled {
+            pointer-events: none;
+            cursor: not-allowed;
+            color: gray;
+        }
+        .border-text-darkaqua {
+            border: 2px solid rgba(50, 199, 149, 0.726);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        body.new-year-theme {
+            background-image: url("./images/new-year-bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: repeat;
+        }
         </style>
     </head>
     <body id="body">
@@ -101,9 +117,15 @@
             <!--<a href="newnotices.html">すべての通知を見る→</a>-->
         </div>
         <br>
+        <div class="border-text-darkaqua" id="community-polls-entry">
+            <p><b>コミュニティ投票</b><br><br>コミュニティ投票に参加して、みんなが何を選ぶか見てみましょう。 </p>
+            <a title="現在開発中です。次のバージョンをチェックしてください" class="disabled">ぜひご覧ください 👀</a>
+            <p>⚠️現在作成中のため、次のバージョンで再度ご確認ください</p>
+        </div>
+        <br>
         <div class="border-text-red">
         <p><b>代表作品</b><br></p>
-        <li>熟悉的陌生人 (親しい他人)</li>
+        <li>熟悉的陌生人 (「親しい」他人)</li>
         <li>友谊 (友情)</li>
         <li>轻松的家 (気楽な家)</li>
         <li>灾难 (災難)</li>
@@ -118,9 +140,9 @@
             </video>
             <video controls width="640" height="360" poster="tutorials/如何浏览流量-封面.jpg" id="video02">
                 <source src="tutorials/如何浏览流量数据？.mp4">
+            </video>
             <video controls width="640" height="360" poster="tutorials/如何将背景切换成深色或浅色-封面？.jpg" id="video03">
                 <source src="tutorials/如何将背景切换成深色或浅色？.mp4">
-            </video>
             </video>
         </div>
         <footer id="footer">
@@ -167,6 +189,16 @@
             }
             if (bgmode=="dark"){
                 body.className = "dark-background"
+                for (const link of links){
+                    link.classList.add("brightlink")
+                }
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
+                artistlink.className = "darkslateblue-button"
+            }
+            else if (bgmode === "newyear"){
+                body.className = "new-year-theme"
                 for (const link of links){
                     link.classList.add("brightlink")
                 }

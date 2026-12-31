@@ -6,6 +6,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>小邹邹简单滴音乐网站 ZoUMusic</title>
         <style> 
+        .graytext {
+            color: gray;
+        }
         .video-list {
             display: flex;
             overflow-x: auto;
@@ -60,6 +63,16 @@
             padding: 10px;
             border-radius: 8px;
         }
+        .border-text-aqua {
+            border: 2px solid aqua;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .border-text-darkaqua {
+            border: 2px solid rgba(50, 199, 149, 0.726);
+            padding: 10px;
+            border-radius: 8px;
+        }
         .left   { text-align: left; }
         .center { text-align: center; }
         .imgcenter {
@@ -75,6 +88,22 @@
             position: absolute;
             top: 8px;
             right: 8px;
+        }
+        .disabled {
+            pointer-events: none;
+            cursor: not-allowed;
+            color: gray;
+        }
+        .info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        body.new-year-theme {
+            background-image: url("./images/new-year-bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: repeat;
         }
         </style>
     </head>
@@ -99,6 +128,12 @@
         <div class="border-text-red">
             <p><b>最新通知</b><br><br>专辑《<a href="https://music.163.com/#/album?id=403438033" target="_blank" id="news-link01">崩坏的世界</a>》新歌曲《<a href="https://music.163.com/#/song?id=3447067395" target="_blank" id="news-link02">灾难</a>》上线</p>
             <!--<a href="newnotices.html" target="_blank">查看所有通知→</a>-->
+        </div>
+        <br>
+        <div class="border-text-darkaqua" id="community-polls-entry">
+            <p><b>社区投票</b><br><br>参与社区投票，看看大家的选择！</p>
+            <a title="建设中，下一个版本再来看看吧" class="disabled">去看看👀</a>
+            <p>⚠️建设中，下一个版本再来看看吧</p>
         </div>
         <br>
         <div class="border-text-red">
@@ -152,6 +187,7 @@
             const netEasyCloudLink = localStorage.getItem("neteasycloud-link")
             const newsLink01 =document.getElementById("news-link01")
             const newsLink02 =document.getElementById("news-link02")
+            let isLoggingInOrSigningIn = false
             if (netEasyCloudLink === "tosoftware"){
                 artistlink.href = "orpheus://artist/128604818"
                 newsLink01.href = "orpheus://album/403438033"
@@ -169,6 +205,16 @@
             }
             if (bgmode=="dark"){
                 body.className = "dark-background"
+                for (const link of links){
+                    link.classList.add("brightlink")
+                }
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
+                artistlink.className = "darkslateblue-button"
+            }
+            else if (bgmode === "newyear"){
+                body.className = "new-year-theme"
                 for (const link of links){
                     link.classList.add("brightlink")
                 }

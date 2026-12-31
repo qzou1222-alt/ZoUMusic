@@ -73,6 +73,12 @@
                 display: inline-block;
                 text-decoration: none;
             }
+        body.new-year-theme {
+            background-image: url("./images/new-year-bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: repeat;
+        }
         </style>
     </head>
     <body>
@@ -96,6 +102,14 @@
             const jaBack = document.getElementById("ja-back")
             if (bgmode=="dark"){
                 body.className = "dark-background"
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
+                zhCNBack.className = "darkslateblue-button"
+                jaBack.className = "green-button"
+            }
+            else if (bgmode === "newyear"){
+                body.className = "new-year-theme"
                 for (const text of texts){
                     text.classList.add("brighttext")
                 }

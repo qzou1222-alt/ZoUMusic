@@ -36,6 +36,12 @@
                 animation: spin 1s infinite;
                 margin: auto;
             }
+            body.new-year-theme {
+                background-image: url("../images/new-year-bg.png");
+                background-size: cover;
+                background-position: center;
+                background-repeat: repeat;
+            }
         </style>
     </head>
     <body>
@@ -83,6 +89,13 @@
                     text.classList.add("brighttext")
                 }
                 body.className = "dark-background"
+            }
+            else if (bgmode==="newyear") {
+                items.set("bgmode", "newyear");
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
+                body.className = "new-year-theme"
             }
             else {
                 ok = false

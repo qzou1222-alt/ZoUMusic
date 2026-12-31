@@ -64,6 +64,12 @@
                 display: inline-block;
                 text-decoration: none;
             }
+        body.new-year-theme {
+            background-image: url("./images/new-year-bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: repeat;
+        }
         </style>
     </head>
     <body>
@@ -101,6 +107,16 @@
             const switchLanguage = document.getElementById("switch-language")
             if (bgmode=="dark"){
                 body.className = "dark-background"
+                for (const link of links){
+                    link.classList.add("brightlink")
+                }
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
+                switchLanguage.className = "darkslateblue-button"
+            }
+            else if (bgmode === "newyear"){
+                body.className = "new-year-theme"
                 for (const link of links){
                     link.classList.add("brightlink")
                 }

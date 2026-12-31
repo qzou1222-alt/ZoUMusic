@@ -71,6 +71,12 @@
                 overflow-wrap: anywhere;
                 font-family: Arial, sans-serif;
             }
+            body.new-year-theme {
+                background-image: url("./images/new-year-bg.png");
+                background-size: cover;
+                background-position: center;
+                background-repeat: repeat;
+            }
         </style>
 
     </head>
@@ -111,6 +117,13 @@ SOFTWARE.</pre>
 
             if (bgmode=="dark"){
                 body.className = "dark-background"
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
+                backButton.className = "brightbadge"
+            }
+            else if (bgmode === "newyear"){
+                body.className = "new-year-theme"
                 for (const text of texts){
                     text.classList.add("brighttext")
                 }

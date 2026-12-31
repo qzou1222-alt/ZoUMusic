@@ -56,6 +56,12 @@
                 animation: spin 1s infinite;
                 margin: auto;
             }
+        body.new-year-theme {
+            background-image: url("./images/new-year-bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: repeat;
+        }
         </style>
     </head>
     <body>
@@ -134,6 +140,18 @@
                 for (const text of texts){
                     text.classList.add("brighttext")
                 }
+            }
+            
+            else if (bgmode === "newyear"){
+                body.className = "new-year-theme"
+                for (const link of links){
+                    link.classList.add("brightlink")
+                }
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
+                zhCNBack.className = "darkslateblue-button"
+                jaBack.className = "green-button"
             }
         </script>
         <script src="/ZoUMusic/traffic/traffic.js"></script>

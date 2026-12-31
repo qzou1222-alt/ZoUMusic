@@ -44,6 +44,12 @@
                 border-radius: 8px;
                 color: black;
             }
+            body.new-year-theme {
+                background-image: url("./images/new-year-bg.png");
+                background-size: cover;
+                background-position: center;
+                background-repeat: repeat;
+            }
         </style>
     </head>
     <body>
@@ -231,6 +237,15 @@
                     text.classList.add("brighttext")
                 }
                 backButton.className = "brightbadge"
+            }
+            else if (bgmode === "newyear"){
+                body.className = "new-year-theme"
+                for (const link of links){
+                    link.classList.add("brightlink")
+                }
+                for (const text of texts){
+                    text.classList.add("brighttext")
+                }
             }
         </script>
         <script src="traffic/traffic.js"></script>
